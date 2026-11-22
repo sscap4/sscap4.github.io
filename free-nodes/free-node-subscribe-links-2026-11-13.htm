@@ -212,9 +212,29 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     </div>
 <h4>FAQ</h4>
 <div class="panel panel-default">
+    <div class="panel-heading"><h5>Matsuri 日志太多如何调整日志级别？</h5></div>
+    <div class="panel-body">
+        在 Matsuri 或其内核配置中修改日志级别参数（如从 debug 降为 info 或 warning），同时限制日志轮转与最大文件大小。生产环境建议关闭 debug 日志以减少磁盘 I/O 与性能影响。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>V2Ray QUIC 传输适合什么网络环境？</h5></div>
+    <div class="panel-body">
+        QUIC 基于 UDP 支持多路复用和零握手，降低延迟，提高吞吐量。适合高丢包、不稳定网络环境，可保证视频、游戏和即时通讯流量的稳定性和流畅体验。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>WinXray 如何保证视频流畅播放？</h5></div>
+    <div class="panel-body">
+        WinXray 会结合延迟检测和策略组选择最佳节点转发视频流量。通过自动切换低延迟节点，可保证在线视频播放顺畅，减少卡顿和缓冲，提高整体体验。<hr />    </div>
+</div>
+<div class="panel panel-default">
     <div class="panel-heading"><h5>V2RayN 与 WinXray 哪个更易用？</h5></div>
     <div class="panel-body">
         V2RayN 界面更简洁，功能更稳定，而 WinXray 提供了更现代的界面和自动测速功能。对于初学者来说，V2RayN 上手更快；而追求高级功能的用户可能更喜欢 WinXray。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Clash 的规则模式有哪些？</h5></div>
+    <div class="panel-body">
+        Clash 提供三种主要模式：Global（全局代理）、Rule（规则代理）和Direct（直连）。全局模式会让所有流量通过代理；规则模式根据规则文件自动分流；直连模式则完全不经过代理。用户可根据需求灵活切换。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>Netch 全局代理与规则代理的适用场景是什么？</h5></div>
@@ -227,14 +247,9 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
         TLS 证书必须有效且域名匹配，否则客户端无法建立连接。推荐使用受信任证书，并确保证书链完整，以保证节点安全和长期可用性，同时提升伪装效果。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>V2Ray QUIC 传输适合什么网络环境？</h5></div>
+    <div class="panel-heading"><h5>Netch 如何结合策略组实现多节点优化？</h5></div>
     <div class="panel-body">
-        QUIC 基于 UDP 支持多路复用和零握手，降低延迟，提高吞吐量。适合高丢包、不稳定网络环境，可保证视频、游戏和即时通讯流量的稳定性和流畅体验。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Clash 的规则模式有哪些？</h5></div>
-    <div class="panel-body">
-        Clash 提供三种主要模式：Global（全局代理）、Rule（规则代理）和Direct（直连）。全局模式会让所有流量通过代理；规则模式根据规则文件自动分流；直连模式则完全不经过代理。用户可根据需求灵活切换。<hr />    </div>
+        Netch 可按应用和协议设置策略组，将流量分配到最优节点。结合节点延迟检测和自动切换功能，可提高网页浏览、视频播放和游戏访问速度及稳定性。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>WinXray 的节点延迟过高怎么办？</h5></div>
@@ -242,24 +257,9 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
         可通过策略组切换低延迟节点，或调整传输协议和端口。检查服务器网络和防火墙设置，确保网络通畅。必要时可启用 MUX 功能减少短连接延迟，提高整体网络体验。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Netch 如何结合策略组实现多节点优化？</h5></div>
-    <div class="panel-body">
-        Netch 可按应用和协议设置策略组，将流量分配到最优节点。结合节点延迟检测和自动切换功能，可提高网页浏览、视频播放和游戏访问速度及稳定性。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>WinXray 如何保证视频流畅播放？</h5></div>
-    <div class="panel-body">
-        WinXray 会结合延迟检测和策略组选择最佳节点转发视频流量。通过自动切换低延迟节点，可保证在线视频播放顺畅，减少卡顿和缓冲，提高整体体验。<hr />    </div>
-</div>
-<div class="panel panel-default">
     <div class="panel-heading"><h5>V2Ray 的 TLS 配置如何增强抗封锁能力？</h5></div>
     <div class="panel-body">
-        TLS 配置可将流量伪装成正常 HTTPS 请求，隐藏真实数据特征。结合域名伪装、WebSocket 或 QUIC 等传输方式，可有效绕过封锁，提高节点长期可用性和连接稳定性。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Matsuri 日志太多如何调整日志级别？</h5></div>
-    <div class="panel-body">
-        在 Matsuri 或其内核配置中修改日志级别参数（如从 debug 降为 info 或 warning），同时限制日志轮转与最大文件大小。生产环境建议关闭 debug 日志以减少磁盘 I/O 与性能影响。    </div>
+        TLS 配置可将流量伪装成正常 HTTPS 请求，隐藏真实数据特征。结合域名伪装、WebSocket 或 QUIC 等传输方式，可有效绕过封锁，提高节点长期可用性和连接稳定性。    </div>
 </div>
 <div class="panel panel-default mt-5">
     <div class="panel-heading">
@@ -307,16 +307,16 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     </div>
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
-                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-25.htm" title="10月25日→21.8M/S|2025年最新免费节点Sscap4订阅链接地址">10月25日→21.8M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-26-node-share.htm" title="10月26日→21.8M/S|2025年最新免费节点Sscap4订阅链接地址">10月26日→21.8M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-7.htm" title="11月7日→19.4M/S|2025年最新免费节点Sscap4订阅链接地址">11月7日→19.4M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-10-27.htm" title="10月27日→18.5M/S|2025年最新免费节点Sscap4订阅链接地址">10月27日→18.5M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-10-free-subscribe-node.htm" title="11月10日→19M/S|2026年最新免费节点Sscap4订阅链接地址">11月10日→19M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
                         <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-10-13.htm" title="10月13日→20.4M/S|2025年最新免费节点Sscap4订阅链接地址">10月13日→20.4M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-14-node-share.htm" title="10月14日→23M/S|2025年最新免费节点Sscap4订阅链接地址">10月14日→23M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-20-free-subscribe-node.htm" title="10月20日→19.2M/S|2025年最新免费节点Sscap4订阅链接地址">10月20日→19.2M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-21.htm" title="10月21日→18.9M/S|2025年最新免费节点Sscap4订阅链接地址">10月21日→18.9M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-11-9.htm" title="11月9日→21.9M/S|2026年最新免费节点Sscap4订阅链接地址">11月9日→21.9M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-19.htm" title="11月19日→18.8M/S|2026年最新免费节点Sscap4订阅链接地址">11月19日→18.8M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-17.htm" title="10月17日→19.4M/S|2025年最新免费节点Sscap4订阅链接地址">10月17日→19.4M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-10-29.htm" title="10月29日→21.7M/S|2025年最新免费节点Sscap4订阅链接地址">10月29日→21.7M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-10-24-node-share.htm" title="10月24日→18M/S|2025年最新免费节点Sscap4订阅链接地址">10月24日→18M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-20-node-share.htm" title="11月20日→21.1M/S|2026年最新免费节点Sscap4订阅链接地址">11月20日→21.1M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-12-free-subscribe-node.htm" title="11月12日→19.8M/S|2026年最新免费节点Sscap4订阅链接地址">11月12日→19.8M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-13.htm" title="11月13日→20.5M/S|2026年最新免费节点Sscap4订阅链接地址">11月13日→20.5M/S|2026年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-10-28-node-share.htm" title="10月28日→19.9M/S|2025年最新免费节点Sscap4订阅链接地址">10月28日→19.9M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-4-free-node-subscribe.htm" title="11月4日→22.4M/S|2025年最新免费节点Sscap4订阅链接地址">11月4日→22.4M/S|2025年最新免费节点Sscap4订阅链接地址</a><hr /></li>
                     </ul>
     </div>
 </div>
@@ -328,7 +328,7 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">15</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
+                <h4><span class="badge" style="float: right;">22</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
             </li>
                         <li class="py-2">
                 <h4><span class="badge" style="float: right;">21</span> <a href="/date/2026-10/" title="2026-10 归档">2026-10</a></h4>
